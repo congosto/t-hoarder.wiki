@@ -1,1 +1,1 @@
-Welcome to the t-hoarder wiki!
+[Instalación de t-hoarder](Instalación-de-t-hoarder)
