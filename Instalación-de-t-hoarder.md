@@ -10,9 +10,11 @@ para ver si lo tienes instalado.
 Si está instalado te dirá qué versión es.
 
 Instalar módulo request de python. Para ello necesitas instalar pip:
+
 `apt-get install python-pip`
 
 Instala request:
+
 `pip install request`
 
 
@@ -23,16 +25,20 @@ T-hoarder tiene una estructura de directorios prefijada para facilitar la organi
 Crear el directorio t-hoarder, en el ejemplo se crea desde la home del usuario y situarse en él
 
 `~/$ mkdir t-hoarder`
+
 `~/$ cd t-hoarder`
+
 `~/t-hoarder$`
 
 Descargar el zip de t-hoarder https://github.com/congosto/t-hoarder/archive/master.zip y descomprimirlo en el directorio t-hoarder. 
+
 Alternativamente se puede descargar con git: `git clone https://github.com/congosto/t-hoarder.git`
 El respositorio con todos los arhicovs actualizados es https://github.com/congosto/t-hoarder/
 
 Situarse en el directorio t-hoarder-master (si l has descargado con git el directorio será `t-hoarder/t-hoarder`):
 
 `~/t-hoarder$ cd t-hoarder-master`
+
 `~/t-hoarder/t-hoarder-master$`
 
 Ejecutar el script install-thoarder que creará el entorno de trabajo. También incluye el path de los scripts en el $PATH para que al invocar los comandos los encuentre:
@@ -40,17 +46,29 @@ Ejecutar el script install-thoarder que creará el entorno de trabajo. También 
 `~/t-hoarder/t-hoarder-master$ ./install-thoarder`
 
 Si no funciona basta con ejecutar los comandos que se incluyen en el script, pero primer hay que situarse en `~/t-hoarder/`:
+
 `mkdir scripts`
+
 `cp t-hoarder-master/*.py scripts `
+
 `cp t-hoarder-master/make* scripts`
+
 `cp t-hoarder-master/join* scripts`
+
 `cp -r t-hoarder-master/resources .`
+
 `cp -r t-hoarder-master/templates .`
+
 `mkdir store`
+
 `mkdir keys`
+
 `mkdir web`
+
 `dir_scripts=`pwd`/scripts`
+
 `echo "export PATH=${dir_scripts}:$PATH" >> $HOME/.bashrc`
+
 `echo "enviroment created"`
 
 Subir al directorio t-hoarder (../) allí se verá el entorno creado. 
@@ -68,6 +86,7 @@ Deberíamos tener los siguientes directorios:
 
 Salir de la sesión y volver a entrar para que tome el $PATH actualizado
 `echo $PATH`
+
 Comprobar que el `$PATH` incluye `/home/usuario/t-hoarder/scripts`
 
 Nota: A mi lo que me funcionó es:
@@ -81,9 +100,11 @@ Es mejor instalar los módulos Python en el propio entorno por si es un servidor
 
 Descargar zip de tweepy https://github.com/tweepy/tweepy/archive/master.zip y descomprimirlo en directorio t-hoarder
 Situarse en directorio t-hoarder y copiar directorio tweepy de tweepy-master a scripts
+
 `~/t-hoarder$ cp -r tweepy-master/tweepy scripts`
 
 Con git es más fácil. Ve al directorio t-hoarder/scripts/ y ejecuta:
+
 `git clone https://github.com/tweepy/tweepy.git`
 
 Nota: ¿además hace falta instalarlo con pip? `pip install tweepy` Al correr el script más tarde me lo pidió. 
@@ -92,12 +113,17 @@ Nota: ¿además hace falta instalarlo con pip? `pip install tweepy` Al correr el
 
 Descargar zip de requests_oauthlib https://github.com/requests/requests-oauthlib/archive/master.zip y descomprimirlo en directorio t-hoarder
 Situarse en directorio t-hoarder y copiar directorio requests-oauthlib de requests-oauthlib-master a scripts
+
 `~/t-hoarder$ cp -r requests-oauthlib-master/requests_oauthlib scripts`
 
 Otra opción es situarse en t-hoarder/scripts/ y ejecuta:
+
 `git clone https://github.com/requests/requests-oauthlib.git`
+
 Borra todos los archivos y carpetas `/requests-oauthlib `excepto `/requests-oauthlib/requests-oauthlib`
+
 `cd requests-oauthlib`
+
 `rm *.rst`
 `rm setup.*`
 `rm tox.ini `
@@ -106,9 +132,13 @@ Borra todos los archivos y carpetas `/requests-oauthlib `excepto `/requests-oaut
 `rm requirements.txt `
 `rm -r docs`
 `rm -r tests/`
+
 Mueve los archivos de la carpeta a donde estás:
+
 `mv requests_oauthlib/* .`
+
 Borra la carpeta ahora que está vacía:
+
 `rm -r requests_oauthlib/`
 
 ##2 Arrancar t-hoarder
@@ -133,6 +163,7 @@ Situarse en el directorio t-hoarder/keys
 Abrir un fichero que se llame como la app y que tenga la extensión key (para los ejemplos usaremos  `my_app.key`)
 
 `~/t-hoarder$ cd keys`
+
 `~/t-hoarder/keys$ vi my_app.key`
 
 Copiar en la primera línea Consumer Key (API Key)
@@ -226,6 +257,7 @@ Nota de @congosto: (me acabo de dar cuenta que [--users USERS] [--words WORDS] [
 Situarse en el directorio `~/t-hoarder/store` y crear el directorio para el nuevo experimento y situarnos en él. En el ejemplo le llamaremos prueba_1
 
 `~/t-hoarder/store$ mkdir datos_prueba1`
+
 `~/t-hoarder/store$ cd datos_prueba1`
 
 Crear un fichero con las palabras keywords, separadas por comas
@@ -240,8 +272,11 @@ TODO: debería simplificarse la invocación asumiendo el contexto de t-hoarder e
 `tweet_streaming.py $HOME/t-hoarder prueba1 my_app.key streaming_001.key --words words.txt & )`
 
 En el directorio `store` se almacenaran tres ficheros
+
 `prueba1_0.txt` -> el contenido de los tuits
+
 `prueba1.log` -> fichero log de arranques y errores
+
 `prueba1.number` -> número del paquete de datos del experimento
 
 ###2.2.2 Monitorizar usuarios
@@ -249,9 +284,11 @@ En el directorio `store` se almacenaran tres ficheros
 Situarse en el directorio `~/t-hoarder/store` y crear el directorio para el nuevo experimento y situarnos en él. En el ejemplo le llamaremos prueba_1
 
 `~/t-hoarder/store$ mkdir datos_prueba2`
+
 `~/t-hoarder/store$ cd datos_prueba2`
 
 Crear un fichero con los ids de los usuarios, separados por comas
+
 `~/t-hoarder/store/datos_prueba2$ echo '49447769,48015638,40266370,18149474,14436317,14396748,11053752,8075962,7109432,6367162,2454351,2330551,2280391,1400271,949041,819676,792646,620553,80003' > id_users.txt`
 
 Invocar al comando
@@ -259,8 +296,11 @@ Invocar al comando
 `tweet_streaming.py $HOME/t-hoarder/keys/tweetdekc.key $HOME/t-hoarder/keys/streaming_002.key $HOME/t-hoarder/store/ prueba2.txt --users $HOME/t-hoarder/store/datos_prueba2/id_users.txt &`
 
 En el directorio `store` se almacenaran tres ficheros
+
 `Prueba2_0.txt`-> el contenido de los tuits
+
 `Prueba2.log` -> fichero log de arranques y errores
+
 `Prueba2.number` -> número del paquete de datos del experimento
 
 
