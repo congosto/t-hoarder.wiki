@@ -9,6 +9,7 @@ Escribe en tu línea de comandos:
 para ver si lo tienes instalado.
 Si está instalado te dirá qué versión es.
 
+
 Instalar módulo request de python. Para ello necesitas instalar pip:
 
 `apt-get install python-pip`
@@ -44,6 +45,8 @@ Situarse en el directorio t-hoarder-master (si l has descargado con git el direc
 Ejecutar el script install-thoarder que creará el entorno de trabajo. También incluye el path de los scripts en el $PATH para que al invocar los comandos los encuentre:
 
 `~/t-hoarder/t-hoarder-master$ ./install-thoarder`
+
+El comando ./install-thoarder debe tener permisos de ejecución si no no se ejecutará bien. Ponle permiso de ejecución (chmod +x install-thoarder).
 
 Si no funciona basta con ejecutar los comandos que se incluyen en el script, pero primer hay que situarse en `~/t-hoarder/`:
 
@@ -141,6 +144,11 @@ Borra la carpeta ahora que está vacía:
 
 `rm -r requests_oauthlib/`
 
+Hay que instalar estos dos módulos:
+
+`pip install six `
+`pip install requests_oauthlib`
+
 ##2 Arrancar t-hoarder
 
 ###2.1 Autentificación OAuth
@@ -221,6 +229,11 @@ Nota: al ser un servidor sin entorno gráfico no se abre ninguna página web ¿q
 >     raise TweepError(e)
 
 > tweepy.error.TweepError: Token request failed with code 401, response was '{"errors":[{"code":32,"message":"Could not authenticate you."}]}'.
+
+Instala un navegador web, por ejemplo chromium, para poder hacer este paso.
+Para acceder a un servidor co ninterfaz gráfica tienes que usar "-X":
+
+`ssh -X usuario@servidor`
 
 Si hubiese alguna sesión de Twitter abierta no nos pediría que nos autentificásemos solo la autorización. En ese caso es mejor cerrar la sesión de Twitter y cancelar el comando para volver a empezar.  
 
