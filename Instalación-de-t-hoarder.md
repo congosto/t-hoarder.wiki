@@ -46,7 +46,7 @@ Ejecutar el script install-thoarder que creará el entorno de trabajo. También 
 
 `~/t-hoarder/t-hoarder-master$ ./install-thoarder`
 
-El comando ./install-thoarder debe tener permisos de ejecución si no no se ejecutará bien. Ponle permiso de ejecución (chmod +x install-thoarder).
+El comando ./install-thoarder debe tener permisos de ejecución si no no se ejecutará bien. Ponle permiso de ejecución: `chmod +x install-thoarder`.
 
 Si no funciona basta con ejecutar los comandos que se incluyen en el script, pero primer hay que situarse en `~/t-hoarder/`:
 
