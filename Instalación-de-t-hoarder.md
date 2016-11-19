@@ -182,7 +182,7 @@ Cerrar fichero
 Advertencia:
 El salto de línea debe ser el de Linux (por si se edita desde Windows habrá que pasarlo a formato linux).
 
-Para salir de vi, teclea "esc" y luego  pra salvar los cambios que has hecho en el archivo.
+Para salir de vi, teclea "esc" y para salvar los cambios que has hecho en el archivo teclea `:wq`.
 
 ###2.1.2 Crear claves de usuario
 
