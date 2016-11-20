@@ -63,9 +63,13 @@ Lo más sencillo es instalarlas con pip, si estuviera instalado
 `apt-get install python-pip`
 
 Para instalar la librerías:
+
 `pip install tweepy`
+
 `pip install request`
+
 `pip install requests_oauthlib`
+
 `pip install six`
 
 Para la generación del token app-user es necesario que exista entorno gráfico en el servidor y que esté instalado algún navegador
