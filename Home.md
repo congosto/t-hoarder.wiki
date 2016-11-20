@@ -1,3 +1,3 @@
-[Arquitectura t-hoarder](Instalación-de-t-hoarder)
+[Arquitectura t-hoarder](Arquitectura-de-t-hoarder)
 
 [Instalación de t-hoarder](Instalación-de-t-hoarder)
