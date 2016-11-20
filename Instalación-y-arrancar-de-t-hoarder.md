@@ -209,10 +209,14 @@ Crear un fichero con las palabras keywords, separadas por comas
 
 Invocar al comando
 
-`tweet_streaming.py $HOME/t-hoarder/keys/tweetdekc.key $HOME/t-hoarder/keys/streaming_001.key $HOME/t-hoarder/store/ prueba1.txt --words $HOME/t-hoarder/store/datos_prueba1/words.txt &`
+~~`tweet_streaming.py $HOME/t-hoarder/keys/tweetdekc.key $HOME/t-hoarder/keys/streaming_001.key $HOME/t-hoarder/store/ prueba1.txt --words $HOME/t-hoarder/store/datos_prueba1/words.txt &`~~
+
+Con la última actualizacón el comando sería:
+
+`tweet_streaming.py $HOME prueba1 my_app.key screen_name_usuario.key --words words.txt `
 
 TODO: debería simplificarse la invocación asumiendo el contexto de t-hoarder en el comando. Solo se debería dar el directorio raíz de t-hoarder y asumir el resto de la estructura de directorios algo así:
-`tweet_streaming.py $HOME/t-hoarder prueba1 my_app.key streaming_001.key --words words.txt & )`
+`tweet_streaming.py $HOME/t-hoarder prueba1 my_app.key streaming_001.key --words words.txt &` )
 
 En el directorio `store` se almacenaran tres ficheros
 
@@ -260,18 +264,29 @@ Para matar streamings de más `kill -9` (el id del proceso, el primer número qu
 Para arrancar un streaming de forma permanente utilizo esta shell script que lo que hace es arrancar un streaming y si se muere, lo  rearranca
 
 `#!/bin/bash`
+
 `# shell script para llamar indefinidamente al streaming api`
 
 `if [ $# -ne 7 ]`
+
 `then`
+
    `echo "uso: streaming_persistente   script + parametros"`
+
       `exit 1`
+
 `fi`
+
 `while true`
+
  `do`
+
   `echo ejecuto comando       `
+
   `      `
+
   `sleep 10`
+
 `done`
 
 ¿cómo dónde se ejecuta este script?
