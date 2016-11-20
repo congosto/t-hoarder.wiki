@@ -1,6 +1,7 @@
 
 1. [Instalar t-hoarder](#1-instalar-t-hoarder-entorno-linux)
 2. [Arrancar t-hoarder](#2-arrancar-t-hoarder)
+3. [Uso](#3-uso)
 
 ## 1. Instalar t-hoarder (entorno Linux)
 
@@ -246,6 +247,35 @@ En el directorio `store` se almacenaran tres ficheros
 `Prueba2.number` -> número del paquete de datos del experimento
 
 
+##3. Uso
+
+###¿Cómo saber si ya hay otros tweet_streaming corriendo en la misma máquina?
+`ps -e -o pid,args |grep streaming`
+Para matar streamings de más `kill -9` (el id del proceso, el primer número que aparece) 
+
+###¿Cuántos tweet_streaming puede correr un mismo servidor?
+
+###Cómo arrancar un streaming the forma permanente
+
+Para arrancar un streaming de forma permanente utilizo esta shell script que lo que hace es arrancar un streaming y si se muere, lo  rearranca
+
+`#!/bin/bash`
+`# shell script para llamar indefinidamente al streaming api`
+
+`if [ $# -ne 7 ]`
+`then`
+   `echo "uso: streaming_persistente   script + parametros"`
+      `exit 1`
+`fi`
+`while true`
+ `do`
+  `echo ejecuto comando       `
+  `      `
+  `sleep 10`
+`done`
+
+¿cómo dónde se ejecuta este script?
 
 
+Cuando se ejecuta un comando terminando con el símbolo `&`, se ejecuta en backgound, es decir, se ejecuta y te devuelve control al teclado. Puede cerrarse la conexión y el comando sigue ejecutándose. Esto es muy importante para arrancar los streamings en servidores remotos. Información relacionada: http://www.alvarolara.com/2013/05/24/ejecutar-comandos-en-segundo-plano-en-linux/
 
