@@ -13,19 +13,22 @@ Si está instalado te dirá qué versión es.
 
 ### 1.2 Instalar t-hoarder
 
-T-hoarder tiene una estructura de directorios prefijada para facilitar la organización de los datos pero se puede instalar debajo de cualquier directorio.
+T-hoarder se puede instalar debajo de cualquier directorio. Desde ese punto se creará una estructura de directorios prefijada para facilitar la organización de los datos. 
 
-Crear el directorio t-hoarder, en el ejemplo se crea desde la home del usuario y situarse en él
+Situarse en el directorio desde el que se quiere instalar t-hoarder. En el ejemplo se crea desde la home del usuario 
 
-`~/$ mkdir t-hoarder`
+`~/$ `
+
+Clonar t-hoarder con  `git clone https://github.com/congosto/t-hoarder.git`
+
+Situarse en la raíz de t-hoarder
 
 `~/$ cd t-hoarder`
 
 `~/t-hoarder$`
 
-Clonar t-hoarder con  `git clone https://github.com/congosto/t-hoarder.git`
 
-Ejecutar el script que crea el entorno de t-hoarder 
+Ejecutar el script que crea el entorno  
 
 `~/t-hoarder$ chmod +x ./scripts/setup_env` (por si no se conserva el permiso de ejecución al clonarlo)
 
