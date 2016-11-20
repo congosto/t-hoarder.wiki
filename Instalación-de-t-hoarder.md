@@ -27,10 +27,11 @@ Situarse en la raíz de t-hoarder
 
 `~/t-hoarder$`
 
+Poner permisos de ejecución por si al clonar se han perdiso
+
+`~/t-hoarder$ chmod +x ./scripts/*`
 
 Ejecutar el script que crea el entorno  
-
-`~/t-hoarder$ chmod +x ./scripts/setup_env` (por si no se conserva el permiso de ejecución al clonarlo)
 
 `~/t-hoarder$ ./scripts/setup_env`  
 
@@ -42,11 +43,9 @@ Al hacer
 
 Deberíamos tener los siguientes directorios:
 
-`keys  resources  scripts  store  templates web`
+`keys  LICENSE  README.md resources  scripts  store  templates web`
 
-Salir de la sesión y volver a entrar para se actualice la variable de entorno $PATH 
-
-Al entrar de nuevo comprobar el contenido de la variable de entorno $PATH
+Comprobar el contenido de la variable de entorno $PATH
 
 `echo $PATH`
 
