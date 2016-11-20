@@ -20,7 +20,9 @@ Su arquitectura se estructura en tres capas desacopladas para evitar que el tiem
 *     Capa 3: Visualización
 
 Los componentes están programados en **Python**, estando formado el nombre de cada programa por el nombre del componente y la extensión “py”, siendo fácilmente localizables en el repositorio.
-CAPA 1: RECOGIDA Y ALMACENAMIENTO DE DATOS
+
+
+## CAPA 1: RECOGIDA Y ALMACENAMIENTO DE DATOS
 
 T-hoarder dispone de una aplicación llamada Tweetdekc y un conjunto de usuarios en Twitter. Para poder acceder a las APIs de Twitter mediante OAuth es necesario crear las claves de acceso para la aplicación y para los usuarios. Estas claves se generan en el componente tweet_auth y quedan almacenadas en ficheros para que los componentes puedan autenticarse automáticamente ante las APIs.
 
@@ -69,6 +71,8 @@ Los flujos de datos de cada experimento se archivan en paquetes de ficheros. Los
 Debajo de $STORE se crea un directorio para cada experimento, cuyo nombre será datos_experimento_X. Dentro de ese directorio se encuentra el fichero para seleccionar los tuits, bien por palabras clave, por usuarios o por localizaciones. También se utiliza este directorio para almacenar los datos elaborados.
 
 Las claves de acceso de la aplicación y de los usuarios se archivan en el directorio $STORE/keys.
+
+
 **CAPA 2: PROCESADO DE DATOS**
 
 Esta capa se ejecuta de forma independiente a la captura y almacenamiento para evitar pérdida de tuits. Se utiliza un cron para ejecutar periódicamente los algoritmos de esta capa.
