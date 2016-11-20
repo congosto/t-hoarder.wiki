@@ -1,4 +1,8 @@
-## 1. Entorno Linux
+
+1. [Instalar t-hoarder](#1-instalar-t-hoarder-entorno-linux)
+2. [Arrancar t-hoarder](#2-arrancar-t-hoarder)
+
+## 1. Instalar t-hoarder (entorno Linux)
 
 ### 1.1 SW necesario
 
