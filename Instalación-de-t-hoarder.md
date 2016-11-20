@@ -10,14 +10,6 @@ para ver si lo tienes instalado.
 Si está instalado te dirá qué versión es.
 
 
-Instalar módulo request de python. Para ello necesitas instalar pip:
-
-`apt-get install python-pip`
-
-Instala request:
-
-`pip install request`
-
 
 ### 1.2 Instalar t-hoarder
 
@@ -31,123 +23,47 @@ Crear el directorio t-hoarder, en el ejemplo se crea desde la home del usuario y
 
 `~/t-hoarder$`
 
-Descargar el zip de t-hoarder https://github.com/congosto/t-hoarder/archive/master.zip y descomprimirlo en el directorio t-hoarder. 
+clonarlo con  `git clone https://github.com/congosto/t-hoarder.git`
 
-Alternativamente se puede descargar con git: `git clone https://github.com/congosto/t-hoarder.git`
-El respositorio con todos los arhicovs actualizados es https://github.com/congosto/t-hoarder/
+ejecutar el script que crea el entorno de t-hoarder 
 
-Situarse en el directorio t-hoarder-master (si l has descargado con git el directorio será `t-hoarder/t-hoarder`):
+`~/t-hoarder$ chmod +x ./scripts/setup_env` (por si no se conserva el permiso de ejecución al clonarlo)
 
-`~/t-hoarder$ cd t-hoarder-master`
+`~/t-hoarder$ ./scripts/setup_env`  
 
-`~/t-hoarder/t-hoarder-master$`
+Al ejecutar el script setup_env se creará el entorno de trabajo (directorios keys, store y web) y se incluirá el path de los scripts en la variable de entorno $PATH para que al invocar los comandos los encuentre:
 
-Ejecutar el script install-thoarder que creará el entorno de trabajo. También incluye el path de los scripts en el $PATH para que al invocar los comandos los encuentre:
-
-`~/t-hoarder/t-hoarder-master$ ./install-thoarder`
-
-El comando ./install-thoarder debe tener permisos de ejecución si no no se ejecutará bien. Ponle permiso de ejecución: `chmod +x install-thoarder`.
-
-Si no funciona basta con ejecutar los comandos que se incluyen en el script, pero primer hay que situarse en `~/t-hoarder/`:
-
-`mkdir scripts`
-
-`cp t-hoarder-master/*.py scripts `
-
-`cp t-hoarder-master/make* scripts`
-
-`cp t-hoarder-master/join* scripts`
-
-`cp -r t-hoarder-master/resources .`
-
-`cp -r t-hoarder-master/templates .`
-
-`mkdir store`
-
-`mkdir keys`
-
-`mkdir web`
-
-`dir_scripts=`pwd`/scripts`
-
-`echo "export PATH=${dir_scripts}:$PATH" >> $HOME/.bashrc`
-
-`echo "enviroment created"`
-
-Subir al directorio t-hoarder (../) allí se verá el entorno creado. 
-
-`~/t-hoarder/t-hoarder-master$ cd ..`
-
-En este momento se podría borrar t-hoarder-master, no se borra automáticamente para por si se quiere conservar
-ahí queda. Si listamos los archivos que contiene `~/t-hoarder/` con el comando `ls`
-
-`~/t-hoarder$ ls`
+Al hacer `~/t-hoarder$ ls`
 
 Deberíamos tener los siguientes directorios:
 
-`keys  resources  scripts  store  templates  t-hoarder-master   web`
+`keys  resources  scripts  store  templates web`
 
-Salir de la sesión y volver a entrar para que tome el $PATH actualizado
+Salir de la sesión y volver a entrar para se actualice la variabe de entorno $PATH 
+
+Al entrar de nuevo comprobar el contenido de la variable de entorno $PATH
 `echo $PATH`
 
 Comprobar que el `$PATH` incluye `/home/usuario/t-hoarder/scripts`
 
-Nota: A mi lo que me funcionó es:
-`export PATH=/myuser/t-hoarder/scripts:$PATH`
 
-###1.3 Instalar módulos con lo que tiene dependencias
+### 1.2 Instalar dependencias
 
-Es mejor instalar los módulos Python en el propio entorno por si es un servidor compartido y `puede haber cambios de versión de los módulos que le afecten.
+t-hoarder utiliza la librería tweepy https://github.com/tweepy/tweepy
 
-####1.3.1 módulo tweepy
+A su vez tweepy tiene dependencias con otras librerías 
 
-Descargar zip de tweepy https://github.com/tweepy/tweepy/archive/master.zip y descomprimirlo en directorio t-hoarder
-Situarse en directorio t-hoarder y copiar directorio tweepy de tweepy-master a scripts
+Lo más sencillo es instalarlas con pip, si estuviera instalado 
 
-`~/t-hoarder$ cp -r tweepy-master/tweepy scripts`
+`apt-get install python-pip`
 
-Con git es más fácil. Ve al directorio t-hoarder/scripts/ y ejecuta:
-
-`git clone https://github.com/tweepy/tweepy.git`
-
-Nota: ¿además hace falta instalarlo con pip? `pip install tweepy` Al correr el script más tarde me lo pidió. 
-
-####1.3.2 Módulo requests_oauthlib
-
-Descargar zip de requests_oauthlib https://github.com/requests/requests-oauthlib/archive/master.zip y descomprimirlo en directorio t-hoarder
-Situarse en directorio t-hoarder y copiar directorio requests-oauthlib de requests-oauthlib-master a scripts
-
-`~/t-hoarder$ cp -r requests-oauthlib-master/requests_oauthlib scripts`
-
-Otra opción es situarse en t-hoarder/scripts/ y ejecuta:
-
-`git clone https://github.com/requests/requests-oauthlib.git`
-
-Borra todos los archivos y carpetas `/requests-oauthlib `excepto `/requests-oauthlib/requests-oauthlib`
-
-`cd requests-oauthlib`
-
-`rm *.rst`
-`rm setup.*`
-`rm tox.ini `
-`rm LICENSE `
-`rm MANIFEST.in`
-`rm requirements.txt `
-`rm -r docs`
-`rm -r tests/`
-
-Mueve los archivos de la carpeta a donde estás:
-
-`mv requests_oauthlib/* .`
-
-Borra la carpeta ahora que está vacía:
-
-`rm -r requests_oauthlib/`
-
-Hay que instalar estos dos módulos:
-
-`pip install six `
+Para instalar la librerías:
+`pip install tweepy`
+`pip install request`
 `pip install requests_oauthlib`
+`pip install six`
+
+Para la generación del token app-user es necesario que exista entorno gráfico en el servidor y que esté instalado algún navegador
 
 ##2 Arrancar t-hoarder
 
