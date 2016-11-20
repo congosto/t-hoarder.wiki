@@ -23,9 +23,9 @@ Crear el directorio t-hoarder, en el ejemplo se crea desde la home del usuario y
 
 `~/t-hoarder$`
 
-clonarlo con  `git clone https://github.com/congosto/t-hoarder.git`
+Clonar t-hoarder con  `git clone https://github.com/congosto/t-hoarder.git`
 
-ejecutar el script que crea el entorno de t-hoarder 
+Ejecutar el script que crea el entorno de t-hoarder 
 
 `~/t-hoarder$ chmod +x ./scripts/setup_env` (por si no se conserva el permiso de ejecución al clonarlo)
 
@@ -33,15 +33,18 @@ ejecutar el script que crea el entorno de t-hoarder
 
 Al ejecutar el script setup_env se creará el entorno de trabajo (directorios keys, store y web) y se incluirá el path de los scripts en la variable de entorno $PATH para que al invocar los comandos los encuentre:
 
-Al hacer `~/t-hoarder$ ls`
+Al hacer 
+
+`~/t-hoarder$ ls`
 
 Deberíamos tener los siguientes directorios:
 
 `keys  resources  scripts  store  templates web`
 
-Salir de la sesión y volver a entrar para se actualice la variabe de entorno $PATH 
+Salir de la sesión y volver a entrar para se actualice la variable de entorno $PATH 
 
 Al entrar de nuevo comprobar el contenido de la variable de entorno $PATH
+
 `echo $PATH`
 
 Comprobar que el `$PATH` incluye `/home/usuario/t-hoarder/scripts`
