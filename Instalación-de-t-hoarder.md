@@ -78,7 +78,7 @@ Para la generación del token app-user es necesario que exista entorno gráfico 
 
 ###2.1 Autentificación OAuth
 
-Se necesita una app de Twitter y varios usuarios. Cada streaming de t-hoarder necesita un usuario diferente.  Por ese motivo será necesario crera tantos usuarios como streamings tengamos en paralelo.
+Se necesita una app de Twitter y varios usuarios. Cada streaming de t-hoarder necesita un usuario diferente.  Por ese motivo será necesario crear tantos usuarios como streamings tengamos en paralelo.
 
 ####2.1.1 Crear una app
 
