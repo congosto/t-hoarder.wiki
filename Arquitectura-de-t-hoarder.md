@@ -32,10 +32,20 @@ T-hoarder **utiliza la API Streaming** frente a la API REST por los siguientes m
 *     Porque cuando se inicia un experimento, generalmente, se recogen los mensajes desde ese mismo momento durante un periodo largo de tiempo. En otro tipo de experimentos de duración corta (días) y en los que es necesario remontarse a una fecha anterior, caso de los trending topic (TT) no es necesario el uso de T-hoarder. Es más razonable obtener los tuits con el método GET /search/tweets de la API REST, con los que se podrán recuperar hasta siete días previos y obtener el dataset completo.
 
 ## Captura de datos
+Esta API streaming permite obtener los tuits mediante filtrado o por muestra aleatoria. El filtrado se puede realizar por una de estas tres formas:
+
+1. **Por palabras clave**: se obtienen los tuits que se ajustan a un patrón de búsqueda proporcionando una lista de palabras o expresiones separadas por comas. Las expresiones son palabras separadas por espacios que si se encuentran en el mensaje, independientemente del orden en que aparezcan, cumplen la condición. Las comas que separan las palabras o expresiones actúan como el operador lógico OR y en una expresión los espacios que separan las palabras se comportan como el conector lógico AND. Por ejemplo, la búsqueda “#metromadrid, metro Madrid” proporcionaría los tuits que contengan “#metromadrid” OR (“metro” AND “Madrid”).
+
+2. **Por usuarios**: se adquieren los tuits de los usuarios suministrados mediante una lista con sus identificadores separados por comas. También se obtienen todas las reacciones a estos mensajes, bien sean retransmisiones (RTs) automáticas o manuales, menciones, citas o respuestas.
+
+3. **Por geolocalización**: se reciben los tuits publicados desde una o varias zonas geográficas rectangulares, cada una de ellas delimitada por una coordenada superior este y otra inferior oeste. Con esta opción sólo se recogen mensajes geolocalizados.
+
+Estas tres opciones son excluyentes, no es factible buscar por más de una opción a la vez. Cuando es necesario monitorizar por usuarios y por palabras clave, la única solución es capturar dos flujos de datos en paralelo para luego fusionarlos eliminando los mensajes duplicados. Este caso es muy frecuente en el seguimiento de campañas electorales en las que es interesante conocer la conversación en torno a los candidatos (usuarios) y los lemas de la campaña (lista de palabras clave).
 
 Dentro de las opciones de búsqueda de la API Streaming, T-hoarder usa preferentemente las palabras clave y los usuarios. La geolocalización es información que carece de contexto temático y representa una muestra muy pequeña de los tuits (1,5% en España).
 
 Los flujos de datos se obtienen mediante el componente tweet_streaming. Se pueden extraer varios flujos simultáneos ejecutando el componente en paralelo, cada uno con un usuario diferente.
+
 
 La API suministra los tuits solicitados en formato JSON. Los datos se transforman a texto plano separados por tabulaciones en una línea por mensaje. Esto permite leer los mensajes que se van recogiendo con facilidad e importarlos en una hoja de cálculo, si se desea.
 
