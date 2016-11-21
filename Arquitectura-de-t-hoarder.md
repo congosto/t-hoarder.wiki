@@ -32,7 +32,7 @@ T-hoarder **utiliza la API Streaming** frente a la API REST por los siguientes m
 *     Porque cuando se inicia un experimento, generalmente, se recogen los mensajes desde ese mismo momento durante un periodo largo de tiempo. En otro tipo de experimentos de duración corta (días) y en los que es necesario remontarse a una fecha anterior, caso de los trending topic (TT) no es necesario el uso de T-hoarder. Es más razonable obtener los tuits con el método GET /search/tweets de la API REST, con los que se podrán recuperar hasta siete días previos y obtener el dataset completo.
 
 ## Captura de datos
-Esta API streaming permite obtener los tuits mediante filtrado o por muestra aleatoria. El filtrado se puede realizar por una de estas tres formas:
+La API streaming permite obtener los tuits mediante filtrado o por muestra aleatoria. El filtrado se puede realizar por una de estas tres formas:
 
 1. **Por palabras clave**: se obtienen los tuits que se ajustan a un patrón de búsqueda proporcionando una lista de palabras o expresiones separadas por comas. Las expresiones son palabras separadas por espacios que si se encuentran en el mensaje, independientemente del orden en que aparezcan, cumplen la condición. Las comas que separan las palabras o expresiones actúan como el operador lógico OR y en una expresión los espacios que separan las palabras se comportan como el conector lógico AND. Por ejemplo, la búsqueda “#metromadrid, metro Madrid” proporcionaría los tuits que contengan “#metromadrid” OR (“metro” AND “Madrid”).
 
