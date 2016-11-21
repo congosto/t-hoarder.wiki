@@ -175,23 +175,40 @@ Los mensajes más difundidos se obtienen con el componente tweets_talk. Cada tui
 
  Para cada tuit:
 
-`  ¿Es RT de algún tuit del búfer global?`
-  `Sí:`
+`  ¿Es RT de algún tuit del búfer global?` 
+
+  `Sí:` 
+
     `Incrementar contador de RT del tuit del búfer global`
+
   `No:`
+
    `Almacenar el tuit en el búfer global`
+
   `¿Es RT de algún tuit del búfer del día?`
+
   `Sí:`
+
     `Incrementar contador de RT del tuit del búfer del día`
+
   `No:`
+
     `Almacenar el tuit en el buffer del día`
+
   `¿Hay cambio de hora o el búfer tiene más de 15000 tuits?`
+
   `Sí:`
+
     `Reducir el búfer global a los 2000 tuits con más RTs`
+
     `Reducir el búfer del día a los 2000 tuits con más RTs`
+
   `¿Hay cambio de día?`
+
   `Sí:`
+
     `Almacenar el búfer del día`
+
     `Vaciar el búfer del día`
 
 ### Extraer localización
@@ -213,21 +230,37 @@ Las localizaciones se obtienen con el componente tweets_location que analiza la 
 
 Para cada tuit
 `  ¿Localización coincide con municipio?`
+
   `Sí:`
+
     `Agregar las coordenadas del municipio`
+
   `No:`
+
     `¿Localización coincide con provincia?`
+
     `Sí:`
+
       `Agregar las coordenadas de la capital provincia`
+
     `No:`
+
       `¿Localización coincide con la autonomía?`
+
       `Sí:`
+
         `Agregar las coordenadas de la capital de la autonomía`
+
 `¿Está el tuit localizado?`
+
 `Sí:`
+
   `Añadir al fichero de localizaciones`
+
 `¿Está el tuit geolocalizado?`
+
 `Sí:`
+
   `Añadir al fichero de geolocalizaciones`
 
 ### Generar estado del paquete
