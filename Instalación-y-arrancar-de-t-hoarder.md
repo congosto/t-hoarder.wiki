@@ -296,7 +296,7 @@ Cuando se ejecuta un comando terminando con el símbolo `&`, se ejecuta en backg
 
 Ejecuta este comando:
 
-`./streaming_persistente tweet_streaming.py $HOME tarjetasblack app_keys user_keys --words words.txt &`
+``./streaming_persistente tweet_streaming.py $HOME tarjetasblack my_app.key numeroteca.key --words words.txt &``
 
 
 ### Instala cron para que no reinicie los scripts por si fallan
