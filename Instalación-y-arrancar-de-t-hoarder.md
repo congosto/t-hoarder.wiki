@@ -263,34 +263,45 @@ Para matar streamings de más `kill -9` (el id del proceso, el primer número qu
 
 Para arrancar un streaming de forma permanente utilizo esta shell script que lo que hace es arrancar un streaming y si se muere, lo  rearranca
 
-`#!/bin/bash`
 
-`# shell script para llamar indefinidamente al streaming api`
+`#!/bin/bash`
+`# shell script para llamar indefinidamente al streaming api y que espere 10 segundos despues de una caída`
 
 `if [ $# -ne 7 ]`
 
 `then`
 
-   `echo "uso: streaming_persistente   script + parametros"`
+`  echo "uso: streaming_persistente   script + parametros"`
 
-      `exit 1`
+`   exit 1`
 
 `fi`
 
 `while true`
 
- `do`
+`  do`
 
-  `echo ejecuto comando       `
+`    echo ejecuto comando $1 $2 $3 $4 $5 $6 $7`
 
-  `      `
+`    $1 $2 $3 $4 $5 $6 $7`
 
-  `sleep 10`
+`    sleep 10`
 
 `done`
 
-¿cómo dónde se ejecuta este script?
+### ¿Cómo y dónde se ejecuta este script?
 
 
 Cuando se ejecuta un comando terminando con el símbolo `&`, se ejecuta en backgound, es decir, se ejecuta y te devuelve control al teclado. Puede cerrarse la conexión y el comando sigue ejecutándose. Esto es muy importante para arrancar los streamings en servidores remotos. Información relacionada: http://www.alvarolara.com/2013/05/24/ejecutar-comandos-en-segundo-plano-en-linux/
+
+
+### Instala cron para que no reinicie los scripts por si fallan
+
+Como los streaming se puede quedar colgados con el tiempo, por esto es muy sano hacer un reset preventivo poniendo esta línea en el crontab (`crontab -e`). Ejecuta el comando `crontab -e` ([más información sobre crontab](https://voragine.net/linux/crontab-usuarios-sistema-tareas-periodicas-cron-linux)).
+
+![](https://cloud.githubusercontent.com/assets/306173/20834662/ce362c7e-b896-11e6-81ea-c66510bb2663.png)
+(en modo imagen porque el wiki quita las comillas simples).
+
+Esta línea mata todos los streamings arrancados a la 7 de la mañana. Como los streaming se arrancan con el script persiatente tras 10 segundos se vuelven a rearracar.
+
 
