@@ -289,10 +289,14 @@ Para arrancar un streaming de forma permanente utilizo esta shell script que lo 
 
 `done`
 
-### ¿Cómo y dónde se ejecuta este script?
+#### ¿Cómo y dónde se ejecuta este script?
 
 
 Cuando se ejecuta un comando terminando con el símbolo `&`, se ejecuta en backgound, es decir, se ejecuta y te devuelve control al teclado. Puede cerrarse la conexión y el comando sigue ejecutándose. Esto es muy importante para arrancar los streamings en servidores remotos. Información relacionada: http://www.alvarolara.com/2013/05/24/ejecutar-comandos-en-segundo-plano-en-linux/
+
+Ejecuta este comando:
+
+`./streaming_persistente tweet_streaming.py $HOME tarjetasblack app_keys user_keys --words words.txt &`
 
 
 ### Instala cron para que no reinicie los scripts por si fallan
