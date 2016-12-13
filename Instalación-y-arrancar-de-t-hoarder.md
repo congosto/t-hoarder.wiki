@@ -105,10 +105,15 @@ Abrir un fichero que se llame como la app y que tenga la extensión key (para lo
 `~/t-hoarder/keys$ vi my_app.key`
 
 Copiar en la primera línea Consumer Key (API Key)
+
 Dar salto de línea
+
 Copiar en la segunda línea  Consumer Secret (API Secret)
+
 Dar salto de línea
+
 Cerrar fichero
+
 Advertencia:
 El salto de línea debe ser el de Linux (por si se edita desde Windows habrá que pasarlo a formato linux).
 
