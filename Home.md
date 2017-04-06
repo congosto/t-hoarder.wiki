@@ -2,4 +2,4 @@
 
 [Instalación de t-hoarder](Instalaci%C3%B3n-y-arrancar-de-t-hoarder)
 
-[Crear credenciales ara acceder a la API](Crear credenciales para acceder a la API)
+[Crear credenciales para acceder a la API](Crear credenciales para acceder a la API)
