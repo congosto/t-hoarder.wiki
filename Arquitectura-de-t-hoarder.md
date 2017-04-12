@@ -7,17 +7,17 @@ ARQUITECTURA T-HOARDER
 
 T-hoarder tiene una **arquitectura sencilla** que evita la dependencia de otros paquetes software. Utiliza Unix como sistema operativo y está desarrollado en Python. Para almacenar información usa ficheros Unix en vez de bases de datos por los siguientes motivos:
 
-*Poder funcionar en entornos de desarrollo mínimos, como por ejemplo en una Raspberry PI.
-*Facilitar el traslado de los datos de un servidor a otro. Cuando las bases de datos son muy grandes, los respaldos/restauraciones son problemáticos.
-*No tener que definir a priori un modelo de datos desconociendo el tipo de información que se va a procesar.
-*Permitir mezclar las distintas colecciones de datos fácilmente.
-*No requerir el acceso a la información de forma aleatoria ya que el procesado de los datos es secuencial.
+* Poder funcionar en entornos de desarrollo mínimos, como por ejemplo en una Raspberry PI.
+* Facilitar el traslado de los datos de un servidor a otro. Cuando las bases de datos son muy grandes, los respaldos/restauraciones son problemáticos.
+* No tener que definir a priori un modelo de datos desconociendo el tipo de información que se va a procesar.
+* Permitir mezclar las distintas colecciones de datos fácilmente.
+* No requerir el acceso a la información de forma aleatoria ya que el procesado de los datos es secuencial.
 
 Su arquitectura se estructura en tres capas desacopladas para evitar que el tiempo de ejecución de una no interfiera sobre las otras. La comunicación entre estas capas es siempre mediante ficheros. La división funcional es la siguiente:
 
-*     Capa 1: Recolección y almacenamiento de datos
-*     Capa 2: Procesado de datos
-*     Capa 3: Visualización
+* Capa 1: Recolección y almacenamiento de datos
+* Capa 2: Procesado de datos
+* Capa 3: Visualización
 
 Los componentes están programados en **Python**, estando formado el nombre de cada programa por el nombre del componente y la extensión “py”, siendo fácilmente localizables en el repositorio.
 
@@ -28,8 +28,8 @@ T-hoarder dispone de una aplicación llamada Tweetdekc y un conjunto de usuarios
 
 T-hoarder **utiliza la API Streaming** frente a la API REST por los siguientes motivos:
 
-*     Porque es el método más adecuado para obtener información en tiempo real con la única limitación de los 50 TPS. La alternativa sería el uso del método GET /search/tweets de API REST, pero esto obligaría a hacer consultas periódicas para obtener los mensajes con la consiguiente complicación tanto en determinar la frecuencia de muestreo como evitar el límite de velocidad.
-*     Porque cuando se inicia un experimento, generalmente, se recogen los mensajes desde ese mismo momento durante un periodo largo de tiempo. En otro tipo de experimentos de duración corta (días) y en los que es necesario remontarse a una fecha anterior, caso de los trending topic (TT) no es necesario el uso de T-hoarder. Es más razonable obtener los tuits con el método GET /search/tweets de la API REST, con los que se podrán recuperar hasta siete días previos y obtener el dataset completo.
+* Porque es el método más adecuado para obtener información en tiempo real con la única limitación de los 50 TPS. La alternativa sería el uso del método GET /search/tweets de API REST, pero esto obligaría a hacer consultas periódicas para obtener los mensajes con la consiguiente complicación tanto en determinar la frecuencia de muestreo como evitar el límite de velocidad.
+* Porque cuando se inicia un experimento, generalmente, se recogen los mensajes desde ese mismo momento durante un periodo largo de tiempo. En otro tipo de experimentos de duración corta (días) y en los que es necesario remontarse a una fecha anterior, caso de los trending topic (TT) no es necesario el uso de T-hoarder. Es más razonable obtener los tuits con el método GET /search/tweets de la API REST, con los que se podrán recuperar hasta siete días previos y obtener el dataset completo.
 
 ## Captura de datos
 La API streaming permite obtener los tuits mediante filtrado o por muestra aleatoria. El filtrado se puede realizar por una de estas tres formas:
@@ -51,23 +51,23 @@ La API suministra los tuits solicitados en formato JSON. Los datos se transforma
 
 De toda la información recibida se seleccionan los datos que son de utilidad para analizar el contexto del tuit:
 
-*     id_tweet: identificador del tuit. Es un número creciente que va asignando Twitter secuencialmente a cada mensaje.
-*     timestamp: fecha y hora GMT de tuit.
-*     @autor: nombre de usuario del autor del tuit.
-*     texto: texto del tuit.
-*     app: aplicación desde la que se ha publicado el tuit.
-*     id_autor: identificador del autor. Es un número creciente que va asignando Twitter a los usuarios conforme se van dando de alta.
-*     seguidores: número de seguidores en el momento de la publicación.
-*     siguiendo: número de usuarios seguidos en el momento de la publicación.
-*     mensajes: número de tuits publicados anteriormente.
-*     localización: localización declarada en el perfil de usuario.
-*     url: enlace si el tuit contiene una URL, en caso contrario se almacena el valor None.
-*     geolocalización: coordenadas si el tuit está geolocalizado, en caso contrario se almacena None.
-*     nombre: nombre proporcionado por el usuario.
-*     bio: descripción del usuario.
-*     url_media: URL si el tuit contiene información multimedia, en caso contrario se almacena el valor None.
-*     tipo_media: tipo de información multimedia (foto, video,.), en caso de no existir, su valor es None.
-*     lenguaje: idioma del tuit, si se ha podido detectar.
+* id_tweet: identificador del tuit. Es un número creciente que va asignando Twitter secuencialmente a cada mensaje.
+* timestamp: fecha y hora GMT de tuit.
+* @autor: nombre de usuario del autor del tuit.
+* texto: texto del tuit.
+* app: aplicación desde la que se ha publicado el tuit.
+* id_autor: identificador del autor. Es un número creciente que va asignando Twitter a los usuarios conforme se van dando de alta.
+* seguidores: número de seguidores en el momento de la publicación.
+* siguiendo: número de usuarios seguidos en el momento de la publicación.
+* mensajes: número de tuits publicados anteriormente.
+* localización: localización declarada en el perfil de usuario.
+* url: enlace si el tuit contiene una URL, en caso contrario se almacena el valor None.
+* geolocalización: coordenadas si el tuit está geolocalizado, en caso contrario se almacena None.
+* nombre: nombre proporcionado por el usuario.
+* bio: descripción del usuario.
+* url_media: URL si el tuit contiene información multimedia, en caso contrario se almacena el valor None.
+* tipo_media: tipo de información multimedia (foto, video,.), en caso de no existir, su valor es None.
+* lenguaje: idioma del tuit, si se ha podido detectar.
 
 Algunos datos como localización, nombre y bio pueden contener saltos de línea o tabulaciones. Para evitar conflictos con los delimitadores se filtran las tabulaciones y los saltos de línea en estos datos.
 
@@ -89,10 +89,10 @@ Esta capa se ejecuta de forma independiente a la captura y almacenamiento para e
 
 Los experimentos de larga duración podrían generar colecciones de datos muy grandes que resultarían muy costosas de procesar. Sin embargo, gracias al método de almacenamiento de los flujos de datos en paquetes de ficheros delimitados por tamaño, es viable realizarlo por partes para luego integrar los resultados. Este método tiene las siguientes ventajas:
 
-*     Es factible procesar directamente los datos comprimidos con Python sin que se incremente el tiempo de ejecución.
-*     Al tener los ficheros un tamaño manejable, no hay problemas de escalabilidad de los algoritmos.
-*     Es posible procesar en paralelo los distintos paquetes de ficheros.
-*     No es necesario volver a procesar un paquete ya procesado, tan solo los datos nuevos desde la última iteración.
+* Es factible procesar directamente los datos comprimidos con Python sin que se incremente el tiempo de ejecución.
+* Al tener los ficheros un tamaño manejable, no hay problemas de escalabilidad de los algoritmos.
+* Es posible procesar en paralelo los distintos paquetes de ficheros.
+* No es necesario volver a procesar un paquete ya procesado, tan solo los datos nuevos desde la última iteración.
 
 En esta fase también se dispone de una estructura de directorios predeterminada. En el directorio $RESOURCES se almacenan los distintos recursos necesarios para procesar los datos, como por ejemplo: tablas de nombres por género, geolocalización de localidades, diccionarios para clasificar tuits, etc.
 
@@ -100,11 +100,11 @@ En el directorio $WEB existirá un directorio para cada experimento en los que s
 
 Para cada uno de los paquetes se realizan las siguientes operaciones:
 
-*     Filtrar los falsos positivos
-*     Extraer los indicadores
-*     Extraer relevancia
-*     Extraer localización
-*     Generar estado del paquete
+* Filtrar los falsos positivos
+* Extraer los indicadores
+* Extraer relevancia
+* Extraer localización
+* Generar estado del paquete
 
 ### Filtrado de falsos positivos
 
@@ -115,16 +115,16 @@ Extraer los indicadores
 
 Para observar la evolución de los datos almacenados se van calculando una serie de indicadores para cada día que serán expuestos más tarde en el eje temporal. Estos indicadores proporcionan una idea de la participación y modo de publicación de los mensajes:
 
-*     Número de tuits: cantidad de tuits recogidos.
-*     Número de RTs: cantidad de tuits que son difundidos mediante el mecanismo de retransmisión.
-*     Número de replies: cantidad de tuits que son respuestas a otro tuit.
-*     Número de menciones: cantidad de tuits que contienen menciones.
-*     Número de usuarios únicos: cantidad de usuarios diferentes que han tuiteado.
-*     Número de usuarios nuevos: cantidad de usuarios que tuitean por primera vez ese día.
-*     Top hashtags: para cada uno de los hashtags más mencionados, la cantidad de veces que aparece en los tuits.
-*     Top palabras: para cada una de las palabras más frecuentes (no se tienen en cuenta las stop words), la cantidad de veces que aparece en los tuits.
-*     Top usuarios mencionados: para cada uno de los usuarios más mencionados, la cantidad de veces que aparece en los tuits.
-*     Top usuarios activos: para cada uno de los usuarios más activos, la cantidad de tuits que han publicado.
+* Número de tuits: cantidad de tuits recogidos.
+* Número de RTs: cantidad de tuits que son difundidos mediante el mecanismo de retransmisión.
+* Número de replies: cantidad de tuits que son respuestas a otro tuit.
+* Número de menciones: cantidad de tuits que contienen menciones.
+* Número de usuarios únicos: cantidad de usuarios diferentes que han tuiteado.
+* Número de usuarios nuevos: cantidad de usuarios que tuitean por primera vez ese día.
+* Top hashtags: para cada uno de los hashtags más mencionados, la cantidad de veces que aparece en los tuits.
+* Top palabras: para cada una de las palabras más frecuentes (no se tienen en cuenta las stop words), la cantidad de veces que aparece en los tuits.
+* Top usuarios mencionados: para cada uno de los usuarios más mencionados, la cantidad de veces que aparece en los tuits.
+* Top usuarios activos: para cada uno de los usuarios más activos, la cantidad de tuits que han publicado.
 
 Los indicadores se extraen mediante el componente tweets_counter en dos pasos. El primer paso va descomponiendo cada tuit en entidades que se van acumulando de forma global. Una vez finalizado, el otro paso obtiene las entidades de cada tipo más frecuentes y se contabiliza su aparición día a día.
 
@@ -132,12 +132,12 @@ Primer paso:
 
 Para cada tuit:
 
-*     Obtener autor y contabilizarlo
-*     Obtener menciones a usuarios y contabilizarlas
-*     Obtener el origen del tuit y contabilizarlo
-*     Obtener la localización declarada del autor y almacenarla
-*     Obtener las palabras del tuit que no sean stopwords y almacenarlas
-*     Obtener los hashtags del tuit y almacenarlos
+* Obtener autor y contabilizarlo
+* Obtener menciones a usuarios y contabilizarlas
+* Obtener el origen del tuit y contabilizarlo
+* Obtener la localización declarada del autor y almacenarla
+* Obtener las palabras del tuit que no sean stopwords y almacenarlas
+* Obtener los hashtags del tuit y almacenarlos
 
 Segundo paso:
 
@@ -145,13 +145,13 @@ Obtener el top de autores, menciones, orígenes del tuit, localizaciones, palabr
 
 Para cada día:
 
-*     Para cada tuit de ese día:
-*     Contabilizar el top de autores
-*     Contabilizar el top menciones a usuarios
-*     Contabilizar el top de los orígenes del tuit
-*     Contabilizar el top de localizaciones
-*     Contabilizar el top de palabras
-*     Contabilizar el top de hashtags
+* Para cada tuit de ese día:
+* Contabilizar el top de autores
+* Contabilizar el top menciones a usuarios
+* Contabilizar el top de los orígenes del tuit
+* Contabilizar el top de localizaciones
+* Contabilizar el top de palabras
+* Contabilizar el top de hashtags
 
 ### Extraer relevancia
 
@@ -163,11 +163,11 @@ Se considera que un tuit es la retransmisión de otro cuando comienza por “RT 
 
 La difusión de mensajes se calcula por día y para todo el período de captura de tuits. De esta forma se conoce lo más relevante de cada jornada y lo más destacado en global. Los datos que se almacenan de los tuits más difundidos son:
 
-*     Identificador del tuit.
-*     Fecha y hora del tuit.
-*     Autor del tuit.
-*     Texto del tuit.
-*     Número de veces que se ha difundido.
+* Identificador del tuit.
+* Fecha y hora del tuit.
+* Autor del tuit.
+* Texto del tuit.
+* Número de veces que se ha difundido.
 
 Los mensajes más difundidos se obtienen con el componente tweets_talk. Cada tuit es comparado con un buffer de tuits previos analizados. Si se detecta que es una retransmisión de algunos de ellos se incrementa el contador de RTs, en caso contrario se almacena en el buffer como nuevo mensaje. Cada hora o cada 15.000 tuits se salvan los 2.000 tuits más difundidos del buffer y el resto se descarta. De esta manera se evita que el número de comparaciones con tuits no difundidos ralenticen el proceso. Se mantiene un búfer global y otro del día.
 
@@ -219,11 +219,11 @@ Para la localización por perfil de usuario se utiliza un fichero con los munici
 
 Para cada día se almacenan por un lado los tuits localizados por perfil del usuario y por otro los tuits geolocalizados. En ambos casos se guardan los mismos datos:
 
-*     Identificador del tuit
-*     Fecha y hora del tuit
-*     Autor
-*     Texto del tuit
-*     Coordenadas
+* Identificador del tuit
+* Fecha y hora del tuit
+* Autor
+* Texto del tuit
+* Coordenadas
 
 Las localizaciones se obtienen con el componente tweets_location que analiza la localización declarada del autor del tuit y comprueba si coincide con algún municipio, provincia o autonomía de España.
 
@@ -267,13 +267,13 @@ Para cada tuit
 
 Cuando un paquete es procesado total o parcialmente se almacena, en un fichero denominado experimento_x_status.txt, una información de estado:
 
-*     Fecha inicial: fecha de tuit más antiguo.
-*     Fecha final: fecha de tuit más reciente.
-*     Estado: estado del proceso del paquete. Puede tomar los valores: semi-procesado, procesado.
-*     Ultimo tuit procesado: identificador del último tuit procesado.
-*     Longitud del paquete en el momento de procesarlo.
-*     Número de tuits.
-*     Tiempo de ejecución: tiempo de ejecución del paquete.
+* Fecha inicial: fecha de tuit más antiguo.
+* Fecha final: fecha de tuit más reciente.
+* Estado: estado del proceso del paquete. Puede tomar los valores: semi-procesado, procesado.
+* Ultimo tuit procesado: identificador del último tuit procesado.
+* Longitud del paquete en el momento de procesarlo.
+* Número de tuits.
+* Tiempo de ejecución: tiempo de ejecución del paquete.
 
 ### Integración de resultados
 
@@ -285,11 +285,11 @@ Los resultados se depositan en el directorio de intercambio $WEB para que el ser
 
 
 Para cada paquete de datos
-*   Almacenar contadores de entidades
-*   Almacenar top de entidades (teniendo en cuenta que un día puede estar en dos paquetes diferentes)
-*   Almacenar RTs globales
-*   Almacenar RTs por día (teniendo en cuenta que un día puede estar en dos paquetes diferentes)
-*   Almacenar localizaciones
+* Almacenar contadores de entidades
+* Almacenar top de entidades (teniendo en cuenta que un día puede estar en dos paquetes diferentes)
+* Almacenar RTs globales
+* Almacenar RTs por día (teniendo en cuenta que un día puede estar en dos paquetes diferentes)
+* Almacenar localizaciones
 * Generar resultado final de contadores de entidades
 * Generar top de entidades reduciendo el top de 1000 a 10
 * Generar RTs globales
@@ -304,9 +304,9 @@ El iframe es un recurso HTML que permite anidar documentos HTML. Es muy utilizad
 
 Estos paneles se apoyan en los siguientes recursos:
 
-*     El framework boostrap de HTML, estilos CSS y JavaScript que permiten dar una estructura, un estilo y una interactividad a los distintos elementos del panel.
+* El framework boostrap de HTML, estilos CSS y JavaScript que permiten dar una estructura, un estilo y una interactividad a los distintos elementos del panel.
 *     La librería dygraphs para las gráficas temporales, que tiene opciones avanzadas para favorecer la interactividad, permitiendo hacer zoom y llamar a funciones desde un punto de la gráfica para contextualizar la información.
-*     Google Maps para la visualización de mapas (en un futuro en Cartodb ).
+* Google Maps para la visualización de mapas (en un futuro en Cartodb ).
 
 La creación de paneles se realiza con un conjunto de plantillas genéricas que se particularizan para cada caso mediante el comando make_panel.
 Plantilla de la página principal
@@ -324,8 +324,8 @@ La plantilla 'grafica_panel_cgi.html' contiene la estructura de la gráfica temp
 
 Las gráficas temporales constan de dos partes interrelacionadas:
 
-*     La evolución de la entidad seleccionada, en la que se muestra gráficamente la variación de los distintos valores en el tiempo. Pasando el ratón por la gráfica se pueden ver los valores numéricos de los elementos de las leyendas. Para hacer zoom, se pulsa botón izquierdo del ratón y se arrastra. Para eliminar el zoom, se hace doble clic.
-*     Los tuits más relevantes de la entidad. Por defecto se muestran los más difundidos recientemente. Es posible ver los más propagados durante toda la duración del experimento pulsando en el botón “más difundidos”. Para descubrir los tuits más populares en un día concreto tan solo hay que hacer clic en la fecha de la gráfica de la izquierda. En todos los casos, los mensajes están paginados de cuatro en cuatro y se pueden consultar hasta un máximo de cuarenta.
+* La evolución de la entidad seleccionada, en la que se muestra gráficamente la variación de los distintos valores en el tiempo. Pasando el ratón por la gráfica se pueden ver los valores numéricos de los elementos de las leyendas. Para hacer zoom, se pulsa botón izquierdo del ratón y se arrastra. Para eliminar el zoom, se hace doble clic.
+* Los tuits más relevantes de la entidad. Por defecto se muestran los más difundidos recientemente. Es posible ver los más propagados durante toda la duración del experimento pulsando en el botón “más difundidos”. Para descubrir los tuits más populares en un día concreto tan solo hay que hacer clic en la fecha de la gráfica de la izquierda. En todos los casos, los mensajes están paginados de cuatro en cuatro y se pueden consultar hasta un máximo de cuarenta.
 
 ### Plantilla para localización de tuits
 
