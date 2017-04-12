@@ -175,41 +175,24 @@ Los mensajes más difundidos se obtienen con el componente tweets_talk. Cada tui
 
  Para cada tuit:
 
-`  ¿Es RT de algún tuit del búfer global?` 
-
-  `Sí:` 
-
-    `Incrementar contador de RT del tuit del búfer global`
-
-  `No:`
-
-   `Almacenar el tuit en el búfer global`
-
-  `¿Es RT de algún tuit del búfer del día?`
-
-  `Sí:`
-
-    `Incrementar contador de RT del tuit del búfer del día`
-
-  `No:`
-
-    `Almacenar el tuit en el buffer del día`
-
-  `¿Hay cambio de hora o el búfer tiene más de 15000 tuits?`
-
-  `Sí:`
-
-    `Reducir el búfer global a los 2000 tuits con más RTs`
-
-    `Reducir el búfer del día a los 2000 tuits con más RTs`
-
-  `¿Hay cambio de día?`
-
-  `Sí:`
-
-    `Almacenar el búfer del día`
-
-    `Vaciar el búfer del día`
+`  ¿Es RT de algún tuit del búfer global?`  
+  `Sí:`  
+     `Incrementar contador de RT del tuit del búfer global`  
+  `No:`  
+     `Almacenar el tuit en el búfer global`
+  `¿Es RT de algún tuit del búfer del día?`  
+  `Sí:`  
+    `Incrementar contador de RT del tuit del búfer del día`  
+  `No:`  
+    `Almacenar el tuit en el buffer del día`  
+  `¿Hay cambio de hora o el búfer tiene más de 15000 tuits?`  
+  `Sí:`  
+    `Reducir el búfer global a los 2000 tuits con más RTs`  
+    `Reducir el búfer del día a los 2000 tuits con más RTs`  
+  `¿Hay cambio de día?`  
+  `Sí:`  
+    `Almacenar el búfer del día` 
+    `Vaciar el búfer del día`  
 
 ### Extraer localización
 
