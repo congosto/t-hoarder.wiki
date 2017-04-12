@@ -19,6 +19,7 @@ Su arquitectura se estructura en tres capas desacopladas para evitar que el tiem
 * Capa 2: Procesado de datos
 * Capa 3: Visualización
 
+
 Los componentes están programados en **Python**, estando formado el nombre de cada programa por el nombre del componente y la extensión “py”, siendo fácilmente localizables en el repositorio.
 
 
