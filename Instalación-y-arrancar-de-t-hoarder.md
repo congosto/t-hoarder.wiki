@@ -81,11 +81,11 @@ Para la generación del token app-user es necesario que exista entorno gráfico 
 
 ##2 Arrancar t-hoarder
 
-###2.1 Autentificación OAuth
+### 2.1 Autentificación OAuth
 
 Se necesita una app de Twitter y varios usuarios. Cada streaming de t-hoarder necesita un usuario diferente.  Por ese motivo será necesario crear tantos usuarios como streamings tengamos en paralelo.
 
-####2.1.1 Crear una app
+#### 2.1.1 Crear una app
 
 Crear una  app para Twitter en  https://apps.twitter.com/
 
@@ -119,7 +119,7 @@ El salto de línea debe ser el de Linux (por si se edita desde Windows habrá qu
 
 Para salir de vi, teclea "esc" y para salvar los cambios que has hecho en el archivo teclea `:wq`.
 
-###2.1.2 Crear claves de usuario
+### 2.1.2 Crear claves de usuario
 
 Advertencia: ¡Cerrar todas las sesiones de twitter! 
  
@@ -183,7 +183,7 @@ Introducir este número en el comando tweet_auth.py que está esperando por él.
 
 Las claves se irán guardando en el directorio ~/t-hoarder/keys
 
-###.2 Crear un nuevo experimento
+### .2 Crear un nuevo experimento
 
 Los datos de las capturas de Ttwitter se guardan en la carpeta store, desde este punto se creará una carpeta por cada uno de los experimentos. Estas carpetas empezarán siempre por “datos_” e irán seguidas del nombre del experimento. 
 
@@ -200,7 +200,7 @@ Este comando tiene cuatro parámetros obligatorios posicionales app_keys user_ke
 
 Nota de @congosto: (me acabo de dar cuenta que [--users USERS] [--words WORDS] [--locations LOCATIONS]son parámetros excluyentes y no lo he reflejado en el script. Tendré que cambiarlo)
 
-###2.2.1 Monitorizar keywords
+### 2.2.1 Monitorizar keywords
 
 Situarse en el directorio `~/t-hoarder/store` y crear el directorio para el nuevo experimento y situarnos en él. En el ejemplo le llamaremos prueba_1
 
@@ -231,7 +231,7 @@ En el directorio `store` se almacenaran tres ficheros
 
 `prueba1.number` -> número del paquete de datos del experimento
 
-###2.2.2 Monitorizar usuarios
+### 2.2.2 Monitorizar usuarios
 
 Situarse en el directorio `~/t-hoarder/store` y crear el directorio para el nuevo experimento y situarnos en él. En el ejemplo le llamaremos prueba_1
 
@@ -256,15 +256,15 @@ En el directorio `store` se almacenaran tres ficheros
 `Prueba2.number` -> número del paquete de datos del experimento
 
 
-##3. Uso
+## 3. Uso
 
-###¿Cómo saber si ya hay otros tweet_streaming corriendo en la misma máquina?
+### ¿Cómo saber si ya hay otros tweet_streaming corriendo en la misma máquina?
 `ps -e -o pid,args |grep streaming`
 Para matar streamings de más `kill -9` (el id del proceso, el primer número que aparece) 
 
-###¿Cuántos tweet_streaming puede correr un mismo servidor?
+### ¿Cuántos tweet_streaming puede correr un mismo servidor?
 
-###Cómo arrancar un streaming the forma permanente
+### Cómo arrancar un streaming the forma permanente
 
 Para arrancar un streaming de forma permanente utilizo esta shell script que lo que hace es arrancar un streaming y si se muere, lo  rearranca
 
