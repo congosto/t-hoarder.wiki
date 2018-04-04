@@ -183,7 +183,7 @@ Introducir este número en el comando tweet_auth.py que está esperando por él.
 
 Las claves se irán guardando en el directorio ~/t-hoarder/keys
 
-### .2 Crear un nuevo experimento
+### 2.2 Crear un nuevo experimento
 
 Los datos de las capturas de Ttwitter se guardan en la carpeta store, desde este punto se creará una carpeta por cada uno de los experimentos. Estas carpetas empezarán siempre por “datos_” e irán seguidas del nombre del experimento. 
 
@@ -264,9 +264,13 @@ Para matar streamings de más `kill -9` (el id del proceso, el primer número qu
 
 ### ¿Cuántos tweet_streaming puede correr un mismo servidor?
 
-### Cómo arrancar un streaming the forma permanente
+-
 
-Para arrancar un streaming de forma permanente utilizo esta shell script que lo que hace es arrancar un streaming y si se muere, lo  rearranca
+### Cómo arrancar un streaming de forma permanente
+
+[Actualización 4 abril 2018: ya no hace falta hacer este paso, el streaming que se lanza es permanente. A confirmar por @congosto].
+
+Para arrancar un streaming de forma permanente utilizo esta shell script que lo que hace es arrancar un streaming y si se muere, lo  rearranca:
 
 
 `#!/bin/bash`
