@@ -32,7 +32,7 @@ Situarse en la raíz de t-hoarder
 
 `~/t-hoarder$`
 
-Poner permisos de ejecución por si al clonar se han perdiso
+Poner permisos de ejecución, por si al clonar se han perdido, para los archivos de la carpeta de scritps:
 
 `~/t-hoarder$ chmod +x ./scripts/*`
 
@@ -79,7 +79,7 @@ Para instalar la librerías:
 
 Para la generación del token app-user es necesario que exista entorno gráfico en el servidor y que esté instalado algún navegador
 
-##2 Arrancar t-hoarder
+## 2 Arrancar t-hoarder
 
 ### 2.1 Autentificación OAuth
 
