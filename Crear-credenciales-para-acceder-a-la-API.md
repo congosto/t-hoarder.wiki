@@ -15,8 +15,11 @@ Abrir un fichero que se llame como la app y que tenga la extensión key (para lo
 
 `~/t-hoarder$ cd keys`
 
+Abre el editor que utilices, en este caso pongo como ejemplo vi
+ 
 `~/t-hoarder/keys$ vi my_app.key`
-Eentra e mofo insercción (i)
+
+Entra en modo inserción (i)
 
 Copiar en la primera línea Consumer Key (API Key)
 
