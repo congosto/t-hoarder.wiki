@@ -114,7 +114,7 @@ Por ahora solo están implementadas las cuatro primeras opciones
     En el momento de crear las credenciales deben estar cerradas las sesiones de Twitter para 
     no establecer el token con una sesión ya abierta
 
-Más información -> [Crear credenciales para acceder a la API](Create-credits-to-access-a-The-API)
+Más información -> [Crear credenciales para acceder a la API](Crear-credenciales-para-acceder-a-la-API)
 
 Al teclear la opción aparecerá
 
