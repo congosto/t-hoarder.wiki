@@ -75,10 +75,10 @@ Para instalar la librerías Tweepy (instala también las dependencias)
 
 Nos pedirá que le indiquemos en qué directorio raiz hemos instalado t-hoarder
 
-----------------------------------------
+`----------------------------------------
 ------>Welcome to t-hoarder      <------
 ----------------------------------------
-Type the root directory where you installed t-hoarder: 
+Type the root directory where you installed t-hoarder:` 
 
 
 Para la generación del token app-user es necesario que exista entorno gráfico en el servidor y que esté instalado algún navegador
