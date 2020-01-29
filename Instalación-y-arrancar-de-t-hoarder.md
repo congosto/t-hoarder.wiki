@@ -91,7 +91,7 @@ Comprueba que está instalado allí t-hoarder y aparecerá el siguiente menú
     1.Create credentials to access the API
     2.Create a new experiment
     3.Start an experiment
-    4.Stop an experiment (not implemented yet)
+    4.Stop an experiment 
     5.Experiment status (not implemented yet)
     6.Modify an experiment (not implemented yet)
     7.Delete an experiment (not implemented yet)
@@ -102,14 +102,29 @@ Comprueba que está instalado allí t-hoarder y aparecerá el siguiente menú
 
 Por ahora solo están implementadas las cuatro primeras opciones 
 
-### Opcion 1. Autentificación OAuth
+### Opcion 1. Create credentials to access the API
 
     Para la generación del token app-user es necesario que exista entorno gráfico
     en el servidor y que esté instalado algún navegador
     
-    Se necesita una app de Twitter y varios usuarios. Cada streaming de t-hoarder necesita
-    un usuario diferente.  Por ese motivo será necesario crear tantos usuarios como streamings
-    tengamos en paralelo.
+    Se necesita una app de Twitter y al menos un usuario Twitter. Cada streaming de t-hoarder
+    necesita un usuario diferente.  Por ese motivo será necesario crear tantos usuarios como
+    streamings tengamos en paralelo.
+
+    En el momento de crear las credenciales deben estar cerradas las sesiones de Twitter para 
+    no establecer el token con una sesión ya abierta
+
+Al teclear la opción aparecerá
+
+    Before creating the credentials you must:
+    1. Create a Twitter app (https://apps.twitter.com) see instructions on the wiki [Create credenciales to access to API](https://github.com/congosto/t-hoarder/wiki/Create-credits-to-access-a- The-API\)
+      (https://github.com/congosto/t-hoarder/wiki/Create-credits-to-access-a- The-API\)
+    2. Save Consumer Key & Consumer Secret (one key per line without leaving spaces or tabs) in a file with the name of the app and the extension 'key' in the directory keys:
+3. Create a Twitter profile for each experiment
+If you have completed steps 1, 2 and 3 you can now create credentials for a Twitter profile with the app
+-----Attention! Make sure all sessions are closed on Twitter----
+Enter the file name with the application keys: 
+
 
 #### 2.1.1 Crear una app
 
