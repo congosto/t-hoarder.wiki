@@ -32,15 +32,11 @@ Situarse en la raíz de t-hoarder
 
 `~/t-hoarder$`
 
-Poner permisos de ejecución, por si al clonar se han perdido, para los archivos de la carpeta de scritps:
-
-`~/t-hoarder$ chmod +x ./scripts/*`
-
 Ejecutar el script que crea el entorno  
 
 `~/t-hoarder$ ./scripts/setup_env`  
 
-Al ejecutar el script setup_env se creará el entorno de trabajo (directorios keys, store y web) y se incluirá el path de los scripts en la variable de entorno $PATH para que al invocar los comandos los encuentre:
+Al ejecutar el script setup_env se creará el entorno de trabajo (directorios keys, store y web) y se incluirá el path de los scripts en la variable de entorno $PATH en esta sesión y en las siguientes (se añade también al $HOME/.bashrc)
 
 Al hacer 
 
@@ -49,6 +45,7 @@ Al hacer
 Deberíamos tener los siguientes directorios:
 
 `keys  LICENSE  README.md resources  scripts  store  templates web`
+
 
 Comprobar el contenido de la variable de entorno $PATH
 
@@ -67,15 +64,22 @@ Lo más sencillo es instalarlas con pip, si estuviera instalado
 
 `apt-get install python-pip`
 
-Para instalar la librerías:
+Para instalar la librerías Tweepy (instala también las dependencias)
 
 `pip install tweepy`
 
-`pip install request`
+## 2 Arrancar t-hoarder
 
-`pip install requests_oauthlib`
 
-`pip install six`
+`~/t-hoarder$ t-hoarder.sh`
+
+Nos pedirá que le indiquemos en qué directorio raiz hemos instalado t-hoarder
+
+----------------------------------------
+------>Welcome to t-hoarder      <------
+----------------------------------------
+Type the root directory where you installed t-hoarder: 
+
 
 Para la generación del token app-user es necesario que exista entorno gráfico en el servidor y que esté instalado algún navegador
 
@@ -87,7 +91,7 @@ Se necesita una app de Twitter y varios usuarios. Cada streaming de t-hoarder ne
 
 #### 2.1.1 Crear una app
 
-Crear una  app para Twitter en  https://apps.twitter.com/
+Crear una  app para Twitter en  https://apps.twitter.com/ (Previamente tenemos que haber sdo aceptados como desarrolladores)
 
 Podemos crear las aplicaciones que queramos, pero con una será suficiente para t-hoarder. El nombre de la aplicación es de libre elección pero para los ejemplos usaremos my_app.
 
