@@ -28,7 +28,7 @@ Dar salto de línea
 Cerrar fichero
 
     Advertencia:
-    El salto de línea debe ser el de Linux (por si se edita desde Windows habrá que pasarlo a formato linux).
+    El salto de línea debe ser el de Linux (por si se edita desde Windows
+    habrá que pasarlo a formato linux).
 
 Para salir de vi, teclea "esc" y para salvar los cambios que has hecho en el archivo teclea `:wq`.
-strucción
