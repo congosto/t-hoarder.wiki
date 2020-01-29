@@ -80,7 +80,7 @@ Nos pedirá que le indiquemos en qué directorio raíz hemos instalado t-hoarder
     ----------------------------------------
     Type the root directory where you installed t-hoarder: 
 
-Introduciremos el path del directorio sin incluir t-hoarder. Por ejemplo si hemos instalado t-hoarder en la raiz de nuestro directorios pondremos
+Introduciremos el path del directorio sin incluir t-hoarder. Por ejemplo si hemos instalado t-hoarder en la raíz de nuestro directorios pondremos
 `/home/my_usuario/`
 
 Comprueba que está instalado allí t-hoarder y aparecerá el siguiente menú
@@ -114,16 +114,33 @@ Por ahora solo están implementadas las cuatro primeras opciones
     En el momento de crear las credenciales deben estar cerradas las sesiones de Twitter para 
     no establecer el token con una sesión ya abierta
 
+Más información -> [Create credenciales to access to API](https://github.com/congosto/t-hoarder/wiki/Create-credits-to-access-a- The-API\)
+
 Al teclear la opción aparecerá
 
     Before creating the credentials you must:
-    1. Create a Twitter app (https://apps.twitter.com) see instructions on the wiki [Create credenciales to access to API](https://github.com/congosto/t-hoarder/wiki/Create-credits-to-access-a- The-API\)
-      (https://github.com/congosto/t-hoarder/wiki/Create-credits-to-access-a- The-API\)
-    2. Save Consumer Key & Consumer Secret (one key per line without leaving spaces or tabs) in a file with the name of the app and the extension 'key' in the directory keys:
-3. Create a Twitter profile for each experiment
-If you have completed steps 1, 2 and 3 you can now create credentials for a Twitter profile with the app
------Attention! Make sure all sessions are closed on Twitter----
-Enter the file name with the application keys: 
+    1. Create a Twitter app (https://apps.twitter.com) see instructions on the wiki 
+       https://github.com/congosto/t-hoarder/wiki/Create-credits-to-access-a- The-API\
+    2. Save Consumer Key & Consumer Secret (one key per line without leaving spaces or tabs)
+       in a file with the name of the app and the extension 'key' in the directory keys:
+    3. Create a Twitter profile for each experiment
+    If you have completed steps 1, 2 and 3 you can now create credentials for a Twitter profile with the app   
+    -----Attention! Make sure all sessions are closed on Twitter----
+
+Enter the file name with the application 
+
+`myapp.key`
+
+enter the twitter profile
+
+`myuser`
+
+`Verification pin number from twitter.com:
+
+    Aparecerá una ventana del navegador por defecto pidiendo que autoricemos a la app.
+    Al autorizar la app aparecerá un pin que copiaremos y pegaremos en 
+    Verification pin number from twitter.com:
+
 
 
 #### 2.1.1 Crear una app
