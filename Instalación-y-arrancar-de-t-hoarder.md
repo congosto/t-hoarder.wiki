@@ -124,7 +124,9 @@ Al teclear la opción aparecerá
     2. Save Consumer Key & Consumer Secret (one key per line without leaving spaces or tabs)
        in a file with the name of the app and the extension 'key' in the directory keys:
     3. Create a Twitter profile for each experiment
-    If you have completed steps 1, 2 and 3 you can now create credentials for a Twitter profile with the app   
+    If you have completed steps 1, 2 and 3 you can now create credentials for a Twitter 
+    profile with the app  
+ 
     -----Attention! Make sure all sessions are closed on Twitter----
 
 Enter the file name with the application 
@@ -140,6 +142,9 @@ enter the twitter profile
     Aparecerá una ventana del navegador por defecto pidiendo que autoricemos a la app.
     Al autorizar la app aparecerá un pin que copiaremos y pegaremos en 
     Verification pin number from twitter.com:
+
+
+Esta operación solo hay que real izarla una vez. El token quedará guardado en un fichero llamado `myuser.key` en el directorios keys y se podrá usar para el resto de las operaciones.
 
 
 
