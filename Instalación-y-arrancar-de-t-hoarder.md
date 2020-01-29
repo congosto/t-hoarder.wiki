@@ -34,7 +34,7 @@ Situarse en la raíz de t-hoarder
 
 Ejecutar el script que crea el entorno  
 
-`~/t-hoarder$ ./scripts/setup_env`  
+`~/t-hoarder$ bash ./scripts/setup_env`  
 
 Al ejecutar el script setup_env se creará el entorno de trabajo (directorios keys, store y web) y se incluirá el path de los scripts en la variable de entorno $PATH en esta sesión y en las siguientes (se añade también al $HOME/.bashrc)
 
