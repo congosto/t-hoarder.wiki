@@ -114,7 +114,7 @@ Por ahora solo están implementadas las cuatro primeras opciones
     En el momento de crear las credenciales deben estar cerradas las sesiones de Twitter para 
     no establecer el token con una sesión ya abierta
 
-Más información -> [Create credenciales to access to API](https://github.com/congosto/t-hoarder/wiki/Create-credits-to-access-a- The-API\)
+Más información -> [Crear credenciales para acceder a la API](Create-credits-to-access-a-The-API)
 
 Al teclear la opción aparecerá
 
@@ -144,7 +144,7 @@ enter the twitter profile
     Verification pin number from twitter.com:
 
 
-Esta operación solo hay que real izarla una vez. El token quedará guardado en un fichero llamado `myuser.key` en el directorios keys y se podrá usar para el resto de las operaciones.
+Esta operación solo hay que realizarla una vez. El token quedará guardado en un fichero llamado `myuser.key` en el directorio keys y se podrá usar para el resto de las operaciones.
 
 
 
