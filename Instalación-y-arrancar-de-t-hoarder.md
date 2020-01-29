@@ -140,16 +140,19 @@ Dar salto de línea
 
 Cerrar fichero
 
-Advertencia:
-El salto de línea debe ser el de Linux (por si se edita desde Windows habrá que pasarlo a formato linux).
+    Advertencia:
+    El salto de línea debe ser el de Linux (por si se edita desde Windows habrá que pasarlo a formato linux).
 
 Para salir de vi, teclea "esc" y para salvar los cambios que has hecho en el archivo teclea `:wq`.
 
 ### 2.1.2 Crear claves de usuario
 
-Advertencia: ¡Cerrar todas las sesiones de twitter! 
+    Advertencia: ¡Cerrar todas las sesiones de twitter! 
  
 Crearemos tantos usuarios como posibles streamings tengamos en paralelo y para cada uno de ellos tenemos que crear un token de acceso con la app que hemos creado.
+
+Los tokenes se crean con la opción 1
+
 
 Seguimos situados en el directorio` ~/t-hoarder/keys `
 
