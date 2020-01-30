@@ -68,7 +68,7 @@ Para instalar la librerías Tweepy (instala también las dependencias)
 
 `pip install tweepy`
 
-`install simplejson`
+`pip install simplejson`
 
 ## 2 Arrancar t-hoarder
 
