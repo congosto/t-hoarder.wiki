@@ -73,7 +73,7 @@ Para instalar la librerías Tweepy (instala también las dependencias)
 ## 2 Arrancar t-hoarder
 
 
-`~/t-hoarder$ t-hoarder.sh`
+`~/t-hoarder$ bash t-hoarder.sh`
 
 Nos pedirá que le indiquemos en qué directorio raíz hemos instalado t-hoarder
    
