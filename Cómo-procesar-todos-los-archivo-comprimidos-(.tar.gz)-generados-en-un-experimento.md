@@ -8,9 +8,9 @@ Llama al script [make_experiment](https://github.com/congosto/t-hoarder/blob/mas
 
 Hace falta un servidor web para verlo funcionar (funciona en local, solamente necesitas instarlo).
 
-¿Dónde se genera este archivo generado?
+## ¿Dónde se genera este archivo generado?
 
-Pendiente.
+El archivo se genera en `t-hoarder/web/nombre-del-experimento/index.html`
 
 ## Otros métodos
 
