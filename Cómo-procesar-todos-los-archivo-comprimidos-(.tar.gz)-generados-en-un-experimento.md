@@ -4,6 +4,8 @@ Dentro de el directorio de un experimento hay un archivo llamado `command_proces
 
 ¿Qué hace este si se ejecuta este script con `bash command_process`?
 
+Para que funcione el comando `bash command_process` hay que añadir el "path" para que el sistema lo encuentre al ejecutar: `export PATH=/home/numeroteca/t-hoarder/scripts:$PATH`
+
 Llama al script [make_experiment](https://github.com/congosto/t-hoarder/blob/master/scripts/make_experiment) que lo que hace es buscar todos los .tar.gz con el nombre del experimento para procesarlos y genera un preanálisis interactivo en formato web similar al que se usa en la propia web de t-hoarder: http://t-hoarder.com/bankia/index.html
 
 Hace falta un servidor web para verlo funcionar (funciona en local, solamente necesitas instarlo).
