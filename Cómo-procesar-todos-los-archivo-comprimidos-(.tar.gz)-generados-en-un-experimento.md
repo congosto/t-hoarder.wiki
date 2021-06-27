@@ -8,7 +8,7 @@ Para que funcione el comando `bash command_process` hay que añadir el "path" pa
 
 Llama al script [make_experiment](https://github.com/congosto/t-hoarder/blob/master/scripts/make_experiment) que lo que hace es buscar todos los .tar.gz con el nombre del experimento para procesarlos y genera un preanálisis interactivo en formato web similar al que se usa en la propia web de t-hoarder: http://t-hoarder.com/bankia/index.html
 
-Hace falta un servidor web para verlo funcionar (funciona en local, solamente necesitas instarlo).
+Hace falta un servidor web para verlo funcionar (funciona en local, solamente necesitas instalarlo). No he conseguido hacerlo funcionar ¿alguien más con problemas de CGI? [He creado issue para intentar resolverlo](https://github.com/congosto/t-hoarder/issues/12).
 
 ## ¿Dónde se genera este archivo generado?
 
