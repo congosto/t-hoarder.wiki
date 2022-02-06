@@ -1,4 +1,4 @@
-The script `twarc2thoarder.py` processes a twarc2 search result file, let's say `results-twarc2.jsonl`, and converts it to t-hoarder format (a tab separated file) that can be processed with the regular t-hoarder scripts. This is not the only great feature: as it flattens the file from a multinested tweets (tweet, RT, quoted) to a simple `tsv`. 
+The script [`twarc2thoarder.py`](https://github.com/congosto/t-hoarder_kit/blob/master/scripts/twarc2thoarder.py) processes a twarc2 search result file, let's say `results-twarc2.jsonl`, and converts it to t-hoarder format (a tab separated file) that can be processed with the regular t-hoarder scripts. This is not the only great feature: as it flattens the file from a multinested tweets (tweet, RT, quoted) to a simple `tsv`. 
 
 **twarc2** has a flatten feature ""Flatten" tweets, or move expansions inline with tweet objects and ensure that each line of output is a single tweet", but I prefer this one as solves (there is an [ongoing process of development and discussion about this in twarc2](https://github.com/DocNow/twarc/issues/547)):
 
